@@ -3,13 +3,14 @@
     <h1>Login to TechDesk</h1>
     <p>Enter your account details to sign in.</p>
 
-    <form>
+    <form (ngSubmit)="login()">
       <div class="form-group">
         <label for="email">Email Address</label>
         <input
           type="email"
           id="email"
           name="email"
+          [(ngModel)]="email"
           placeholder="Enter your email"
           required>
       </div>
@@ -20,12 +21,15 @@
           type="password"
           id="password"
           name="password"
+          [(ngModel)]="password"
           placeholder="Enter your password"
           required>
       </div>
 
       <button type="submit" class="btn">Login</button>
     </form>
+
+    <p>{{ message }}</p>
 
     <p>
       Don't have an account?

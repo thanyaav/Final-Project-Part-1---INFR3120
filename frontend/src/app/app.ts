@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet, RouterLink } from '@angular/router';
+import { RouterOutlet, RouterLink, Router } from '@angular/router';
 
 @Component({
   imports: [RouterOutlet, RouterLink],
@@ -9,4 +9,15 @@ import { RouterOutlet, RouterLink } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('TechDesk');
+
+  constructor(private router: Router) {}
+
+  isLoggedIn(): boolean {
+    return !!sessionStorage.getItem('token');
+  }
+
+  logout() {
+    sessionStorage.removeItem('token');
+    this.router.navigate(['/login']);
+  }
 }

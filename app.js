@@ -3,6 +3,7 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var cors = require('cors');
 require('dotenv').config();
 var mongoose = require('mongoose'); // connection to MongoDB 
 
@@ -22,6 +23,10 @@ var usersRouter = require('./routes/users');
 var incidentsRouter = require('./routes/incidents');
 
 var app = express();
+// Allow requests from the Angular frontend
+app.use(cors({
+  origin: 'http://localhost:4200'
+}));
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
