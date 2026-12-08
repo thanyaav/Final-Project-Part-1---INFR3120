@@ -25,7 +25,7 @@ var incidentsRouter = require('./routes/incidents');
 var app = express();
 // Allow requests from the Angular frontend
 app.use(cors({
-  origin: 'http://localhost:4200'
+  origin: process.env.FRONTEND_URL || 'http://localhost:4200'
 }));
 
 // view engine setup
