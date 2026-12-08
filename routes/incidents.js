@@ -1,7 +1,9 @@
+const auth = require('../middleware/authentication');
 const express = require('express');
 const router = express.Router();
 const Incident = require('../models/Incident');
 
+/*
 // pulls incidents from MongoDB
 router.get('/', function(req, res) {
   Incident.find().then(function(incidents) {
@@ -16,6 +18,19 @@ router.get('/', function(req, res) {
     console.log(err);
     res.status(500).send('Error loading incidents');
   });
+});
+*/
+
+// pulls incidents from MongoDB for Angular
+router.get('/', function(req, res) {
+  Incident.find()
+    .then(function(incidents) {
+      res.json(incidents);
+    })
+    .catch(function(err) {
+      console.log(err);
+      res.status(500).send('Error loading incidents');
+    });
 });
 
 // opens form for new incidents
