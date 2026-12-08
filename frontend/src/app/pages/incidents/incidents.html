@@ -1,1 +1,23 @@
-<p>incidents works!</p>
+<div class="dashboard-container">
+  <h2>Incident Dashboard</h2>
+  
+  <table border="1" style="width: 100%; text-align: left; margin-top: 20px;">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Priority</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let incident of incidents">
+        <td>{{ incident.title }}</td>
+        <td>{{ incident.description }}</td>
+        <td>{{ incident.priority }}</td>
+      </tr>
+      <tr *ngIf="incidents.length === 0">
+        <td colspan="3">No incidents reported yet.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
